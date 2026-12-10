@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-162009-2186-phuc-oeis-a082489-exact-leading-constant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n\\ge 0$, define the sequence OEIS A082489 by\n$$a_n=\\sum_{k=0}^{n}\\prod_{j=0}^{4}\\binom{n+jk}{k}.$$\n\nPut\n$$P(d)=(d-1)^5-3125d^4,$$\n$$Q(d)=-72d^4+225344d^3+49360d^2+561d-193,\\qquad\nC(d)=\\frac{\\sqrt{Q(d)/\\pi^4}}{100}.$$\n\nProve that there is a unique real number $d>1$ with $P(d)=0$. For every such $d$, prove that $C(d)>0$ and\n$$\\lim_{n\\to\\infty}\\frac{n^2a_n}{d^n}=C(d).$$\n\nThis gives the exact positive constant in the asymptotic formula $a_n\\sim C(d)d^n/n^2$ conjectured by Le Duy Phuc.",
+          "title": "Phuc’s conjecture on the exact leading constant of OEIS A082489",
+          "value": "The conjecture identifies the leading coefficient of the exponential growth of the five-factor binomial sum in terms of its algebraic growth root."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n\\ge 0$，定义 OEIS A082489 数列\n$$a_n=\\sum_{k=0}^{n}\\prod_{j=0}^{4}\\binom{n+jk}{k}.$$\n\n令\n$$P(d)=(d-1)^5-3125d^4,$$\n$$Q(d)=-72d^4+225344d^3+49360d^2+561d-193,\\qquad\nC(d)=\\frac{\\sqrt{Q(d)/\\pi^4}}{100}.$$\n\n证明存在唯一满足 $P(d)=0$ 的实数 $d>1$。对每个这样的 $d$，证明 $C(d)>0$，且\n$$\\lim_{n\\to\\infty}\\frac{n^2a_n}{d^n}=C(d).$$\n\n这就给出了 Le Duy Phuc 所猜想的渐近公式 $a_n\\sim C(d)d^n/n^2$ 中的精确正常数。",
+          "title": "Phuc 关于 OEIS A082489 精确渐近首项常数的猜想",
+          "value": "猜想用数列的代数增长根精确刻画五因子二项式系数和的指数增长首项系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Le Duy Phuc"
+        ],
+        "locator": "OEIS A082489, FORMULA, Le Duy Phuc’s conjecture dated 27 November 2026, immediately following Vaclav Kotesovec’s asymptotic formula of 23 September 2013. The sequence is defined in the entry heading and begins at index zero. The conjecture is recorded in revision 40 according to the fixed problem archive.",
+        "path": "README.md",
+        "prior_credit": "Emanuele Munarini contributed A082489 on 28 April 2003. Vaclav Kotesovec gave the asymptotic formula and numerical constant on 23 September 2013. Le Duy Phuc conjectured the exact constant on 27 November 2026. Trureturing proves the full stated limit and the root and positivity conditions in the cited fixed Lean declaration.",
+        "revision": "cd88dce6f0e469a1d62755095e464c22b35b6028",
+        "sha256": "9a76e2c64b7204d3f0e480977fedf4ac09a5c953331548d027179a158825490f"
+      },
+      "state": "preparing",
+      "target_digest": "a2d10d2a6278f26c47f9df274aa78a8c2b2c7ff6f81ebd3bdfff09df4dff69b3"
+    }
+  }
 }
