@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n\\ge 0$, define the sequence OEIS A082489 by\n$$a_n=\\sum_{k=0}^{n}\\prod_{j=0}^{4}\\binom{n+jk}{k}.$$",
+      "id": "sequence-and-index-domain",
+      "lean_fragment": "def a082489Sequence (n : ℕ) : ℕ :=\n  ∑ k ∈ range (n + 1), ∏ j ∈ range 5, (n + j * k).choose k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$P(d)=(d-1)^5-3125d^4,$$",
+      "id": "growth-polynomial",
+      "lean_fragment": "noncomputable def a082489GrowthPolynomial (d : ℝ) : ℝ :=\n  (d - 1)^5 - 3125 * d^4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$Q(d)=-72d^4+225344d^3+49360d^2+561d-193,\\qquad\nC(d)=\\frac{\\sqrt{Q(d)/\\pi^4}}{100}.$$",
+      "id": "quoted-constant",
+      "lean_fragment": "noncomputable def a082489ConstantPolynomial (d : ℝ) : ℝ :=\n  -72*d^4 + 225344*d^3 + 49360*d^2 + 561*d - 193\n\nnoncomputable def a082489QuotedConstant (d : ℝ) : ℝ :=\n  Real.sqrt (a082489ConstantPolynomial d / Real.pi^4) / 100",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there is a unique real number $d>1$ with $P(d)=0$.",
+      "id": "unique-real-growth-root",
+      "lean_fragment": "(∃! d : ℝ, 1 < d ∧ a082489GrowthPolynomial d = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $d$, prove that $C(d)>0$",
+      "id": "positive-exact-constant",
+      "lean_fragment": "  ∀ d : ℝ, 1 < d → a082489GrowthPolynomial d = 0 →\n    0 < a082489QuotedConstant d ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $d$, prove that $C(d)>0$ and\n$$\\lim_{n\\to\\infty}\\frac{n^2a_n}{d^n}=C(d).$$\n\nThis gives the exact positive constant in the asymptotic formula $a_n\\sim C(d)d^n/n^2$ conjectured by Le Duy Phuc.",
+      "id": "full-natural-index-limit",
+      "lean_fragment": "  ∀ d : ℝ, 1 < d → a082489GrowthPolynomial d = 0 →\n    0 < a082489QuotedConstant d ∧\n    Tendsto (fun n : ℕ => (n : ℝ)^2 * (a082489Sequence n : ℝ) / d^n)\n      atTop (𝓝 (a082489QuotedConstant d))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cd88dce6f0e469a1d62755095e464c22b35b6028",
+  "reading": {
+    "en": {
+      "contribution": "The target singles out the unique real growth root above one, requires the proposed coefficient to be positive, and expresses the exact asymptotic as a limit over all natural indices.",
+      "credit": "Emanuele Munarini contributed A082489 in 2003. Vaclav Kotesovec supplied the asymptotic form and growth equation in 2013. Le Duy Phuc conjectured the exact coefficient in 2026. The fixed Trureturing declaration supplies the later Lean proof.",
+      "motivation": "OEIS A082489 gives a sum of five-factor binomial products. Its reported asymptotic growth involves a positive numerical leading coefficient, and the question asks for its proposed exact value.",
+      "statement": "For each natural number $n\\ge 0$, define the sequence OEIS A082489 by\n$$a_n=\\sum_{k=0}^{n}\\prod_{j=0}^{4}\\binom{n+jk}{k}.$$\n\nPut\n$$P(d)=(d-1)^5-3125d^4,$$\n$$Q(d)=-72d^4+225344d^3+49360d^2+561d-193,\\qquad\nC(d)=\\frac{\\sqrt{Q(d)/\\pi^4}}{100}.$$\n\nProve that there is a unique real number $d>1$ with $P(d)=0$. For every such $d$, prove that $C(d)>0$ and\n$$\\lim_{n\\to\\infty}\\frac{n^2a_n}{d^n}=C(d).$$\n\nThis gives the exact positive constant in the asymptotic formula $a_n\\sim C(d)d^n/n^2$ conjectured by Le Duy Phuc.",
+      "title": "Phuc’s conjecture on the exact leading constant of OEIS A082489"
+    },
+    "zh": {
+      "contribution": "命题要求证明大于 1 的实增长根存在且唯一、所给系数严格为正，并给出沿全部自然数指标的归一化极限。",
+      "credit": "Emanuele Munarini 于 2003 年提交数列。Vaclav Kotesovec 于 2013 年给出渐近形式与增长根方程。Le Duy Phuc 于 2026 年猜测精确系数。固定的 Trureturing 声明给出后续 Lean 证明。",
+      "motivation": "OEIS A082489 把每项定义为五个二项式系数之积的有限和。原有渐近式给出正首项系数的数值，本题要求证明所猜测的精确值。",
+      "statement": "对每个自然数 $n\\ge 0$，定义 OEIS A082489 数列\n$$a_n=\\sum_{k=0}^{n}\\prod_{j=0}^{4}\\binom{n+jk}{k}.$$\n\n令\n$$P(d)=(d-1)^5-3125d^4,$$\n$$Q(d)=-72d^4+225344d^3+49360d^2+561d-193,\\qquad\nC(d)=\\frac{\\sqrt{Q(d)/\\pi^4}}{100}.$$\n\n证明存在唯一满足 $P(d)=0$ 的实数 $d>1$。对每个这样的 $d$，证明 $C(d)>0$，且\n$$\\lim_{n\\to\\infty}\\frac{n^2a_n}{d^n}=C(d).$$\n\n这就给出了 Le Duy Phuc 所猜想的渐近公式 $a_n\\sim C(d)d^n/n^2$ 中的精确正常数。",
+      "title": "Phuc 关于 OEIS A082489 精确渐近首项常数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-162009-2186-phuc-oeis-a082489-exact-leading-constant",
+  "review_scope": {
+    "boundary_cases": "The sum includes k = 0 and k = n, and j includes both 0 and 4. At n = 0 the sequence is one and d⁰ = 1. The strict inequality d > 1 chooses an open branch.",
+    "correspondence": {
+      "conclusion": "The first conjunct asserts exactly one real root greater than one. The universally quantified second conjunct establishes strict positivity of the exact constant and convergence of n²aₙ/dⁿ to that constant.",
+      "correspondence": "The growth polynomial has the same expansion as the equation in OEIS. Positivity permits converting the normalized limit to the stated asymptotic ratio. The raw proposal excerpts and Lean fragments are exact substrings of the corresponding frozen files.",
+      "definitions": "The Lean sum runs over k = 0 through n, with j = 0 through 4 in each product. Expanding P gives the published quintic. Q and C encode the published coefficients, nonnegative real square root and division by 100 outside the radical.",
+      "hypotheses": "The sequence and limit use natural indices. The variable d is real, and each instance of the positivity and limit conclusion assumes exactly 1 < d and P(d) = 0.",
+      "reviewer": "site-review-whZSeBkyi2_7jNjXDKOJqq2EHgogWs_qjOdZubu2PBM",
+      "scope": "The review covers the exact leading coefficient for the sequence A082489, including the explicit growth-root characterization used by the frozen target. Peter Bala's coefficient-integrality question in the same FORMULA section is a separate candidate.",
+      "source_statement": "OEIS A082489 gives the five-factor sequence in the heading and start index zero in OFFSET. The FORMULA entry by Kotesovec on 23 September 2013 specifies the asymptotic shape and growth equation. Phuc's entry of 27 November 2026 conjectures the exact coefficient in that formula."
+    },
+    "dependencies": "The frozen target imports Mathlib. The later proof references the fixed Trureturing result whose four definitions and quantified conclusion match by unfolding. Its execution belongs to the server and topic repository CI.",
+    "domains": "n, k and j are natural numbers. d and C(d) are real. In the normalized expression n and aₙ are cast to ℝ, and n is the natural exponent in dⁿ.",
+    "nonvacuity": "The existence requirement supplies a real d satisfying both antecedents of the universal clause. This makes positivity and convergence obligations at that root substantive.",
+    "preparer": "site-publication-cd88dce6f0e469a1d62755095e464c22b35b6028",
+    "reviewer": "site-review-whZSeBkyi2_7jNjXDKOJqq2EHgogWs_qjOdZubu2PBM",
+    "source_sha256": "9a76e2c64b7204d3f0e480977fedf4ac09a5c953331548d027179a158825490f",
+    "target_digest": "a2d10d2a6278f26c47f9df274aa78a8c2b2c7ff6f81ebd3bdfff09df4dff69b3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Le Duy Phuc"
+    ],
+    "locator": "OEIS A082489, FORMULA, Le Duy Phuc’s conjecture dated 27 November 2026, immediately following Vaclav Kotesovec’s asymptotic formula of 23 September 2013. The sequence is defined in the entry heading and begins at index zero. The conjecture is recorded in revision 40 according to the fixed problem archive.",
+    "path": "README.md",
+    "prior_credit": "Emanuele Munarini contributed A082489 on 28 April 2003. Vaclav Kotesovec gave the asymptotic formula and numerical constant on 23 September 2013. Le Duy Phuc conjectured the exact constant on 27 November 2026. Trureturing proves the full stated limit and the root and positivity conditions in the cited fixed Lean declaration.",
+    "revision": "cd88dce6f0e469a1d62755095e464c22b35b6028",
+    "sha256": "9a76e2c64b7204d3f0e480977fedf4ac09a5c953331548d027179a158825490f"
+  },
+  "source_digest": "9a76e2c64b7204d3f0e480977fedf4ac09a5c953331548d027179a158825490f",
+  "sources": {
+    "README.md": {
+      "sha256": "9a76e2c64b7204d3f0e480977fedf4ac09a5c953331548d027179a158825490f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Finset\nopen scoped Topology\n\ndef a082489Sequence (n : ℕ) : ℕ :=\n  ∑ k ∈ range (n + 1), ∏ j ∈ range 5, (n + j * k).choose k\n\nnoncomputable def a082489GrowthPolynomial (d : ℝ) : ℝ :=\n  (d - 1)^5 - 3125 * d^4\n\nnoncomputable def a082489ConstantPolynomial (d : ℝ) : ℝ :=\n  -72*d^4 + 225344*d^3 + 49360*d^2 + 561*d - 193\n\nnoncomputable def a082489QuotedConstant (d : ℝ) : ℝ :=\n  Real.sqrt (a082489ConstantPolynomial d / Real.pi^4) / 100\n\ndef wishpool_target_prop : Prop :=\n  (∃! d : ℝ, 1 < d ∧ a082489GrowthPolynomial d = 0) ∧\n  ∀ d : ℝ, 1 < d → a082489GrowthPolynomial d = 0 →\n    0 < a082489QuotedConstant d ∧\n    Tendsto (fun n : ℕ => (n : ℝ)^2 * (a082489Sequence n : ℝ) / d^n)\n      atTop (𝓝 (a082489QuotedConstant d))\n",
+    "state": "preparing",
+    "target_digest": "a2d10d2a6278f26c47f9df274aa78a8c2b2c7ff6f81ebd3bdfff09df4dff69b3"
+  },
+  "target_id": "proposition"
+}

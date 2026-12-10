@@ -24,6 +24,30 @@
           "value": "猜想用数列的代数增长根精确刻画五因子二项式系数和的指数增长首项系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum includes k = 0 and k = n, and j includes both 0 and 4. At n = 0 the sequence is one and d⁰ = 1. The strict inequality d > 1 chooses an open branch.",
+        "correspondence": {
+          "conclusion": "The first conjunct asserts exactly one real root greater than one. The universally quantified second conjunct establishes strict positivity of the exact constant and convergence of n²aₙ/dⁿ to that constant.",
+          "correspondence": "The growth polynomial has the same expansion as the equation in OEIS. Positivity permits converting the normalized limit to the stated asymptotic ratio. The raw proposal excerpts and Lean fragments are exact substrings of the corresponding frozen files.",
+          "definitions": "The Lean sum runs over k = 0 through n, with j = 0 through 4 in each product. Expanding P gives the published quintic. Q and C encode the published coefficients, nonnegative real square root and division by 100 outside the radical.",
+          "hypotheses": "The sequence and limit use natural indices. The variable d is real, and each instance of the positivity and limit conclusion assumes exactly 1 < d and P(d) = 0.",
+          "reviewer": "site-review-whZSeBkyi2_7jNjXDKOJqq2EHgogWs_qjOdZubu2PBM",
+          "scope": "The review covers the exact leading coefficient for the sequence A082489, including the explicit growth-root characterization used by the frozen target. Peter Bala's coefficient-integrality question in the same FORMULA section is a separate candidate.",
+          "source_statement": "OEIS A082489 gives the five-factor sequence in the heading and start index zero in OFFSET. The FORMULA entry by Kotesovec on 23 September 2013 specifies the asymptotic shape and growth equation. Phuc's entry of 27 November 2026 conjectures the exact coefficient in that formula."
+        },
+        "dependencies": "The frozen target imports Mathlib. The later proof references the fixed Trureturing result whose four definitions and quantified conclusion match by unfolding. Its execution belongs to the server and topic repository CI.",
+        "domains": "n, k and j are natural numbers. d and C(d) are real. In the normalized expression n and aₙ are cast to ℝ, and n is the natural exponent in dⁿ.",
+        "evidence": {
+          "audit_sha256": "fb5e978d8b0b790da3e0ee4c3036712f4187346c9af20cb6aab211e0e198c126",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ea2727c2d828d7ab92ee5f3301590ceb99ca91606a5f83975d4384a3dba22c50"
+        },
+        "nonvacuity": "The existence requirement supplies a real d satisfying both antecedents of the universal clause. This makes positivity and convergence obligations at that root substantive.",
+        "preparer": "site-publication-cd88dce6f0e469a1d62755095e464c22b35b6028",
+        "reviewer": "site-review-whZSeBkyi2_7jNjXDKOJqq2EHgogWs_qjOdZubu2PBM",
+        "source_sha256": "9a76e2c64b7204d3f0e480977fedf4ac09a5c953331548d027179a158825490f",
+        "target_digest": "a2d10d2a6278f26c47f9df274aa78a8c2b2c7ff6f81ebd3bdfff09df4dff69b3"
+      },
       "source": {
         "authors": [
           "Le Duy Phuc"
@@ -34,7 +58,7 @@
         "revision": "cd88dce6f0e469a1d62755095e464c22b35b6028",
         "sha256": "9a76e2c64b7204d3f0e480977fedf4ac09a5c953331548d027179a158825490f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a2d10d2a6278f26c47f9df274aa78a8c2b2c7ff6f81ebd3bdfff09df4dff69b3"
     }
   }
