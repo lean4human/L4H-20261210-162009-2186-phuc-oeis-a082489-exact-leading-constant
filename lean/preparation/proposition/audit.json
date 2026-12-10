@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the outer range contains k = 0 and each of the five binomial factors is choose(0,0) = 1. Thus a₀ = 1, matching the first OEIS term.",
+      "clause": "sequence-and-index-domain",
+      "conclusion": "Finset.range (n + 1) includes n, and Finset.range 5 ends at 4. The product therefore reproduces exactly the five factors in the OEIS heading.",
+      "definitions": "The j-th factor is Nat.choose (n + j*k) k, which is the binomial coefficient with top argument n+jk and bottom argument k.",
+      "dependencies": "The Lean definition uses finite natural sums and products, Nat.choose, and natural number arithmetic. The sequence is cast to ℝ only in the limit.",
+      "hypotheses": "The indices are natural numbers. The only bounds on the finite ranges are 0 ≤ k ≤ n and 0 ≤ j ≤ 4, as specified in the statement and assumptions.",
+      "nonvacuity": "The outer range contains zero for every natural n. Its k = 0 term is one, and the inner range always contains exactly five indices.",
+      "quantifiers": "The definition is for every natural n. At fixed n the finite outer index k ranges from 0 through n, and the inner index j ranges from 0 through 4.",
+      "scope_and_credit": "The sequence and index offset are credited to the OEIS entry contributed by Emanuele Munarini. Phuc's question concerns the asymptotic coefficient of this sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unexpanded polynomial is defined at d = 1, where its value is −3125. The growth-root clause explicitly restricts the real domain to d > 1.",
+      "clause": "growth-polynomial",
+      "conclusion": "The equation a082489GrowthPolynomial d = 0 is identical to P(d) = 0 and to the expanded growth equation attributed to Kotesovec.",
+      "definitions": "Expanding (d−1)⁵ and subtracting 3125d⁴ gives d⁵−3130d⁴+10d³−10d²+5d−1, the polynomial written in the 2013 OEIS entry.",
+      "dependencies": "The comparison uses the binomial expansion and real polynomial arithmetic. The Lean expression implements the unexpanded polynomial directly.",
+      "hypotheses": "The definition uses real addition, subtraction, multiplication and natural powers. It requires no division or additional condition on d.",
+      "nonvacuity": "The equation has the branch reported by the source near d = 3129.996806. The frozen target requires a proof that exactly one real d above one solves it.",
+      "quantifiers": "P is defined for each real d. The subsequent restriction to d > 1 is part of the root condition, and the polynomial itself has domain ℝ.",
+      "scope_and_credit": "Kotesovec supplied the growth equation in 2013. The unexpanded expression preserves that equation, and the frozen statement explicitly specifies the real branch used by Phuc.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominators π⁴ and 100 are positive. At a zero radicand Lean's square root is zero, a case excluded for the selected root by the required strict positivity.",
+      "clause": "quoted-constant",
+      "conclusion": "The Lean constant is the positive-branch expression proposed for c in the OEIS conjecture, with the factor 1/100 outside the radical.",
+      "definitions": "The polynomial contains coefficients −72, 225344, 49360, 561 and −193 in degrees four through zero. Real.sqrt is applied after division by π⁴, then the result is divided by 100.",
+      "dependencies": "The definitions use real polynomials, Real.pi and Real.sqrt from Mathlib. The division inside the radical and the outside factor have distinct parenthesization.",
+      "hypotheses": "The assumptions specify the nonnegative real square root. The proposition assumes only the root conditions on d and requires positivity of C(d) in the conclusion.",
+      "nonvacuity": "The root-existence conjunct supplies a value of d at which the constant must be shown positive, so that requirement is tested on a nonempty domain.",
+      "quantifiers": "Q and C are functions of a real d. The target evaluates C at every real d satisfying the growth-root condition.",
+      "scope_and_credit": "Phuc's 2026 entry conjectures the explicit radical expression for c in the earlier asymptotic formula. The reported agreement to 510 digits is numerical evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint d = 1 is outside the branch and does not satisfy P(d) = 0. Real roots at or below that boundary are outside the frozen uniqueness claim.",
+      "clause": "unique-real-growth-root",
+      "conclusion": "This clause establishes both existence and uniqueness of a real solution above one. The first conjunct of the fixed Lean theorem has the same type after unfolding.",
+      "definitions": "The same real polynomial defined in the previous clause selects the growth constant. The inequality 1 < d singles out the branch described numerically in the OEIS entry.",
+      "dependencies": "The clause depends on real order, the defined growth polynomial and Lean's standard exists-unique quantifier. The frozen target introduces no auxiliary branch parameter.",
+      "hypotheses": "The admissible set is precisely the real numbers strictly above one. The equation P(d) = 0 supplies the remaining predicate under the uniqueness quantifier.",
+      "nonvacuity": "Existence is an explicit obligation, and the fixed Trureturing theorem supplies the existence and uniqueness conjunct for the same admissible set.",
+      "quantifiers": "The existential uniqueness quantifier binds d over ℝ and applies to the conjunction of 1 < d with P(d) = 0.",
+      "scope_and_credit": "The OEIS asymptotic line identifies a real root numerically above one. Existence and uniqueness on this branch make the choice of d explicit in the frozen formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero or negative radicand Real.sqrt yields zero, which cannot satisfy the strict inequality. The proof obligation selects the positive value.",
+      "clause": "positive-exact-constant",
+      "conclusion": "C(d) > 0 is established together with the limit. Since π⁴ and 100 are positive, this also ensures the chosen real radicand is positive.",
+      "definitions": "The strict inequality 0 < a082489QuotedConstant d refers to the exact candidate using the real square root and the outside division by 100.",
+      "dependencies": "This comparison uses Mathlib's real order and square-root semantics together with the frozen polynomial and constant definitions.",
+      "hypotheses": "The only inputs to the positivity assertion are 1 < d and P(d) = 0. There is no separate radicand-positivity premise.",
+      "nonvacuity": "Existence of the real growth root in the first conjunct guarantees an admissible instance of this universal positivity claim.",
+      "quantifiers": "The universal quantifier binds every real d. The two implications restrict it to real d above one with P(d) = 0.",
+      "scope_and_credit": "Kotesovec's reported coefficient is positive, and the frozen clause establishes strict positivity of the exact expression that Phuc conjectured for it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every term of the normalized sequence is defined, including n = 0 where d⁰ = 1. The division by n² in the equivalent asymptotic notation is used eventually, for n ≥ 1.",
+      "clause": "full-natural-index-limit",
+      "conclusion": "Tendsto to the neighborhood filter of C(d) is the full normalized limit. For n ≥ 1, the ratio to C(d)dⁿ/n² is the normalized term divided by C(d), and tends to one.",
+      "definitions": "The normalized real term is n squared times the real cast of aₙ, divided by d to the natural power n. Its limit is the stated exact coefficient C(d).",
+      "dependencies": "This uses Mathlib's natural atTop filter, real neighborhood filter, natural powers and the real cast of the natural-valued finite sum.",
+      "hypotheses": "The quantified d satisfies 1 < d and P(d) = 0. The same consequent proves C(d) > 0, which permits division by C(d) in the equivalent asymptotic ratio.",
+      "nonvacuity": "The unique-root conjunct ensures that the normalized limit applies to an existing real d. All dⁿ are positive for that branch, and the normalization is defined.",
+      "quantifiers": "For every real d satisfying both root conditions, the natural index n tends to infinity along the whole atTop filter on ℕ.",
+      "scope_and_credit": "Kotesovec gave the original asymptotic form in 2013, and Phuc proposed its exact c in 2026. The later fixed Trureturing theorem proves the combined exact limit. Bala's integrality question has a separate formula and quantifies over power-series coefficients.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ea2727c2d828d7ab92ee5f3301590ceb99ca91606a5f83975d4384a3dba22c50",
+  "repository": "lean4human/L4H-20261210-162009-2186-phuc-oeis-a082489-exact-leading-constant",
+  "reviewer_operation": "site-review-whZSeBkyi2_7jNjXDKOJqq2EHgogWs_qjOdZubu2PBM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The saved OEIS entry was read from the sequence heading and OFFSET through FORMULA, examples, cross-references and authorship. The frozen manuscript preserves the five binomial factors, both finite endpoints, the growth equation and its real branch, every coefficient of the proposed constant, the nonnegative square root, strict positivity and the full natural-index limit. The coefficient is Phuc's 2026 claim in Kotesovec's 2013 asymptotic formula. Bala's independent integrality claim in the next FORMULA line concerns coefficients of a formal power series and is separately recorded. The reported 510-digit agreement is context for the conjecture. The fixed later Lean file supplies matching definitions and a theorem covering the entire proposition.",
+  "source_digest": "9a76e2c64b7204d3f0e480977fedf4ac09a5c953331548d027179a158825490f",
+  "target_id": "proposition"
+}
